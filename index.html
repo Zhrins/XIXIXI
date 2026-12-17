@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perjalanan Maaf Buat Bunga 🌼</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FDF6E3; /* Krem hangat */
+            color: #5C4B3B;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background bunga & hati mengambang */
+        .bg-float {
+            position: fixed;
+            font-size: 20px;
+            opacity: 0.35;
+            animation: floatUp linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.4; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Progress Bar */
+        .progress-wrap {
+            width: 100%;
+            max-width: 400px;
+            height: 10px;
+            background-color: #EEDFC5;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            z-index: 10;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 16.6%;
+            background: linear-gradient(90deg, #D4A373, #E6B88A);
+            border-radius: 20px;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Kartu Utama */
+        .card {
+            background-color: #FFFDF7;
+            padding: 36px 26px;
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(139, 115, 85, 0.16);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            border: 3px solid #EEDFC5;
+            position: relative;
+            z-index: 10;
+            display: none;
+            animation: slideBounceIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes slideBounceIn {
+            0% { transform: scale(0.85) translateY(25px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .emoji-big {
+            font-size: 70px;
+            display: inline-block;
+            margin-bottom: 12px;
+            animation: cuteWiggle 2.2s ease-in-out infinite;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        @keyframes cuteWiggle {
+            0%, 100% { transform: rotate(-6deg) scale(1); }
+            50% { transform: rotate(6deg) scale(1.06); }
+        }
+
+        .heart-pop {
+            animation: heartBeat 0.8s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #4A3728;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #6B5744;
+        }
+
+        .bubble {
+            display: inline-block;
+            background-color: #FCEFD4;
+            color: #8C6239;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1.5px dashed #D4A373;
+            transition: opacity 0.25s ease;
+        }
+
+        /* Buttons */
+        button {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-primary {
+            background-color: #D4A373;
+            color: white;
+            box-shadow: 0 5px 14px rgba(212, 163, 115, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #C3905E;
+            transform: scale(1.06);
+        }
+
+        .btn-wa {
+            background-color: #25D366;
+            color: white;
+            box-shadow: 0 5px 14px rgba(37, 211, 102, 0.35);
+            width: 100%;
+        }
+
+        .btn-wa:hover {
+            background-color: #1EBE57;
+            transform: scale(1.04);
+        }
+
+        .btn-secondary {
+            background-color: #E9EDC9;
+            color: #5C4B3B;
+        }
+
+        /* Step 2: Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 10px;
+            background: #EEDFC5;
+            border-radius: 10px;
+            outline: none;
+            margin: 15px 0 22px 0;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 26px;
+            height: 26px;
+            background: #D4A373;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        /* Step 3: Reason box */
+        .reason-box {
+            background: #FFF8E7;
+            border: 2px solid #EEDFC5;
+            border-radius: 18px;
+            padding: 14px;
+            margin-bottom: 18px;
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #5C4B3B;
+            font-size: 14.5px;
+        }
+
+        /* Step 4: Snack cards */
+        .snack-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .snack-opt {
+            background: #FFF8E7;
+            border: 2px solid #EEDFC5;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-weight: 700;
+            color: #5C4B3B;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+        }
+
+        .snack-opt:hover, .snack-opt.selected {
+            background: #FCEFD4;
+            border-color: #D4A373;
+            transform: scale(1.03);
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            min-height: 54px;
+            flex-wrap: wrap;
+        }
+
+        /* Step 6: Surat Resmi Damai */
+        .letter-paper {
+            background-color: #FFF9EC;
+            border: 2px dashed #D4A373;
+            border-radius: 18px;
+            padding: 20px 18px;
+            text-align: left;
+            margin-bottom: 20px;
+            position: relative;
+            box-shadow: inset 0 0 18px rgba(212, 163, 115, 0.12);
+        }
+
+        .letter-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #4A3728;
+            border-bottom: 1.5px solid #EEDFC5;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .letter-body {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #5C4B3B;
+        }
+
+        .letter-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 6px 0;
+            padding: 6px 10px;
+            background: #FCEFD4;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .letter-sign {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 16px;
+            font-size: 12.5px;
+            color: #6B5744;
+        }
+
+        .stamp {
+            display: inline-block;
+            border: 2.5px solid #C85A53;
+            color: #C85A53;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            transform: rotate(-10deg);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: stampIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes stampIn {
+            0% { transform: scale(2.2) rotate(-25deg); opacity: 0; }
+            100% { transform: scale(1) rotate(-10deg); opacity: 0.9; }
+        }
+
+        /* Hujan bunga & hati */
+        .flower-rain {
+            position: fixed;
+            top: -50px;
+            font-size: 26px;
+            animation: fall linear forwards;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(115vh) rotate(540deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- STEP 1: Amplop Masuk -->
+    <div class="card active" id="step-1">
+        <div class="emoji-big" onclick="goToStep(2)">💌</div>
+        <h1>Suratt kicik for u</h1>
+        <div class="bubble">Maapkanh..🙈</div>
+        <p>Tadi Ehann jailnya kelewatan ya? Sebelum ngambeknya makin panjang, klik dulu amplop di atas (atau tombol di bawah) buat buka...</p>
+        <button class="btn-primary" onclick="goToStep(2)">Buka Suratnya ✨</button>
+    </div>
+
+    <!-- STEP 2: Cek Mood -->
+    <div class="card" id="step-2">
+        <div class="emoji-big" id="mood-emoji">😤</div>
+        <h1>Cek Mood Ungaa</h1>
+        <div class="bubble" id="mood-text">Geser dong, masih kesel banget nggak?</div>
+        <input type="range" id="mood-slider" min="1" max="5" value="1">
+        <button class="btn-primary" onclick="goToStep(3)">Lanjut →</button>
+    </div>
+
+    <!-- STEP 3: Kumpulin Alasan -->
+    <div class="card" id="step-3">
+        <div class="emoji-big">🥺</div>
+        <h1>Kenapa Nawal Sedii?</h1>
+        <p style="margin-bottom:12px;">Klik tombol di bawah buat buka semua alasannya (<span id="reason-count">0</span>/3)</p>
+        <div class="reason-box" id="reason-box">Belum dibuka nih... klik tombol di bawah! 👇</div>
+        <button class="btn-primary" id="btn-reason" onclick="nextReason()">Buka Alasan #1 🔍</button>
+    </div>
+
+    <!-- STEP 4: Pilih Denda / Traktiran -->
+    <div class="card" id="step-4">
+        <div class="emoji-big">🎁</div>
+        <h1>Denda Buat Nawal</h1>
+        <p style="margin-bottom:14px;">Biar adil, Bunga pilih satu jajan wajib buat nebus jailnya tadi:</p>
+        <div class="snack-grid">
+            <div class="snack-opt selected" onclick="selectSnack(this, 'SilverQueen 🍫')">
+                <span>🍫 Eskrim</span>
+                <span>✅</span>
+            </div>
+            <div class="snack-opt" onclick="selectSnack(this, 'Cadbury 💜')">
+                <span>💜 Silverqueen</span>
+                <span></span>
+            </div>
+            <div class="snack-opt" onclick="selectSnack(this, 'Promina 🍌')">
+                <span>🍌 Promina</span>
+                <span></span>
+            </div>
+        </div>
+        <button class="btn-primary" onclick="goToStep(5)">Kunci Pilihan & Lanjut →</button>
+    </div>
+
+    <!-- STEP 5: Minta Maaf (Kabur-kaburan) -->
+    <div class="card" id="step-5">
+        <div class="emoji-big" id="final-emoji">🥹</div>
+        <h1>Terakhir... Dimaafin Ya?</h1>
+        <div class="bubble" id="teasing-text">Janji deh besok-besok ngerem kalau lagi iseng!</div>
+        <p>
+            Cantik-cantik jangan cemberut terus ya, nanti cantiknya luntur lho...<br><br>
+            <strong>Udah siap maafin Nawal belum?</strong>
+        </p>
+        <div class="btn-group">
+            <button class="btn-primary" id="btn-maaf" onclick="showSuccess()">Iyaaa</button>
+            <button class="btn-secondary" id="btn-tidak">Moh</button>
+        </div>
+    </div>
+
+    <!-- STEP 6: Surat Resmi Damai + Pilihan Denda -->
+    <div class="card" id="step-6">
+        <div class="emoji-big heart-pop" style="font-size: 52px; margin-bottom: 6px;">🥰</div>
+        <h1>Yeay! Udah Resmi Damai!</h1>
+        <div class="bubble" id="success-bubble">Ciee senyum-senyum sendiri yaa 😆💛</div>
+
+        <div class="letter-paper">
+            <div class="letter-title">📜 SURAT PERNYATAAN DAMAI</div>
+            <div class="letter-body">
+                Dengan ini dinyatakan bahwa pada tanggal <strong id="today-date">-</strong>, segala kejahilan <strong>Ehann</strong> yang berlebihan tadi telah <strong>RESMI DIMAAFKAN</strong> oleh <strong>Bunga</strong>.
+                <div class="letter-row" style="margin-top:10px;">
+                    <span>Status:</span>
+                    <span style="color:#4E8C58;">✅ Resmi Baikan</span>
+                </div>
+                <div class="letter-row">
+                    <span>Denda Wajib:</span>
+                    <span id="chosen-snack" style="color:#8C6239;">SilverQueen 🍫</span>
+                </div>
+                <div style="margin-top:10px; font-size:12.5px; font-style:italic;">
+                    "Klik tombol di bawah buat kirim surat ini ke WA Ehann & klaim dendanya ya cantik!"
+                </div>
+            </div>
+            <div class="letter-sign">
+                <div>
+                    Yang memaafkan,<br>
+                    <strong>Bunga 🌼</strong>
+                </div>
+                <div class="stamp">DIMAAFKAN</div>
+            </div>
+        </div>
+
+        <button class="btn-wa" onclick="kirimKeWA()">Kirim Surat ke WA 💬</button>
+    </div>
+
+    <script>
+        let selectedSnack = 'SilverQueen 🍫';
+
+        // Background floating emojis
+        const bgEmojis = ['🌼', '🌸', '🤍', '✨', '🌷'];
+        for (let i = 0; i < 14; i++) {
+            const el = document.createElement('div');
+            el.classList.add('bg-float');
+            el.innerText = bgEmojis[Math.floor(Math.random() * bgEmojis.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 6 + 7) + 's';
+            el.style.animationDelay = (Math.random() * 5) + 's';
+            document.body.appendChild(el);
+        }
+
+        // Set tanggal hari ini di surat
+        const today = new Date();
+        const options = { day: 'numeric', month: 'long', year: 'numeric' };
+        const formattedDate = today.toLocaleDateString('id-ID', options);
+        document.getElementById('today-date').innerText = formattedDate;
+
+        function goToStep(step) {
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            document.getElementById('step-' + step).classList.add('active');
+            const progress = (step / 6) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+        }
+
+        // Step 2: Mood Slider
+        const moodSlider = document.getElementById('mood-slider');
+        const moodEmoji = document.getElementById('mood-emoji');
+        const moodText = document.getElementById('mood-text');
+        const moods = [
+            { e: '😤', t: 'Waduh masih kesel banget ya...' },
+            { e: '😒', t: 'Oke mulai agak turun dikit nih emosinya' },
+            { e: '😐', t: 'Netral... tapi masih butuh dibujuk!' },
+            { e: '🤭', t: 'Ciee udah mulai senyum tipis kan?' },
+            { e: '🥰', t: 'Nah gitu dong, cantiknya balik lagi!' }
+        ];
+        moodSlider.addEventListener('input', () => {
+            const val = moodSlider.value - 1;
+            moodEmoji.innerText = moods[val].e;
+            moodText.innerText = moods[val].t;
+        });
+
+        // Step 3: Reasons
+        const reasons = [
+            "1. Karena ngelihat kamu cemberut tuh rasanya nggak enak banget 🫠",
+            "2. Karena tadi niatnya cuma mau bikin rame, eh malah kelewatan 😅",
+            "3. Karena Bunga kalau lagi senyum jauh lebih lucu daripada lagi ngambek! 🌼"
+        ];
+        let rIndex = 0;
+        function nextReason() {
+            const box = document.getElementById('reason-box');
+            const count = document.getElementById('reason-count');
+            const btn = document.getElementById('btn-reason');
+
+            if (rIndex < reasons.length) {
+                box.innerText = reasons[rIndex];
+                rIndex++;
+                count.innerText = rIndex;
+                if (rIndex < reasons.length) {
+                    btn.innerText = `Buka Alasan #${rIndex + 1} 🔍`;
+                } else {
+                    btn.innerText = 'Lanjut Pilih Denda 🎁';
+                    btn.onclick = () => goToStep(4);
+                }
+            }
+        }
+
+        // Step 4: Snack selection
+        function selectSnack(el, name) {
+            selectedSnack = name;
+            document.querySelectorAll('.snack-opt').forEach(opt => {
+                opt.classList.remove('selected');
+                opt.querySelector('span:last-child').innerText = '';
+            });
+            el.classList.add('selected');
+            el.querySelector('span:last-child').innerText = '✅';
+            document.getElementById('chosen-snack').innerText = name;
+        }
+
+        // Step 5: Dodge button
+        const btnTidak = document.getElementById('btn-tidak');
+        const btnMaaf = document.getElementById('btn-maaf');
+        const teasingText = document.getElementById('teasing-text');
+        const finalEmoji = document.getElementById('final-emoji');
+
+        const messages = [
+            "Eits gak kenaaa~ 😜",
+            "Masa masih ngambek sih cantik?",
+            "Tombol ini rusak, klik sebelah aja! 😆",
+            "Inget denda jajannya udah dicatat lho!",
+            "Ayo dong maafin, nanti aku kangen..."
+        ];
+        const sadEmojis = ['🥺', '🥹', '😭', '🙏', '😳'];
+        let dodgeCount = 0;
+        let maafScale = 1;
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - btnTidak.offsetWidth - 40) + 20;
+            const y = Math.random() * (window.innerHeight - btnTidak.offsetHeight - 40) + 20;
+            btnTidak.style.position = 'fixed';
+            btnTidak.style.left = `${x}px`;
+            btnTidak.style.top = `${y}px`;
+            teasingText.innerText = messages[dodgeCount % messages.length];
+            finalEmoji.innerText = sadEmojis[dodgeCount % sadEmojis.length];
+            maafScale += 0.12;
+            btnMaaf.style.transform = `scale(${Math.min(maafScale, 1.75)})`;
+            dodgeCount++;
+        }
+
+        btnTidak.addEventListener('mouseover', moveButton);
+        btnTidak.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Step 6: Success
+        function showSuccess() {
+            goToStep(6);
+            startFlowerRain();
+            cycleSaltingBubble();
+        }
+
+        function kirimKeWA() {
+            const phone = '6285862588595';
+            const pesan = `📜 *SURAT PERNYATAAN DAMAI*\n\nTanggal: ${formattedDate}\nDengan ini Bunga menyatakan bahwa kejahilan Nawal tadi sudah *RESMI DIMAAFKAN* ✅\n\n🎁 Denda Wajib: *${selectedSnack}*\n\nJangan lupa ditebus ya! 🌼`;
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(pesan)}`;
+            window.open(url, '_blank');
+        }
+
+        function cycleSaltingBubble() {
+            const lines = [
+                "Ciee senyum-senyum sendiri yaa 😆💛",
+                "Pipinya udah merah belum tuh? 🤭",
+                "Makasih udah jadi favoritku 🌼",
+                "Klik tombol hijau buat kirim ke WA Nawal!"
+            ];
+            let idx = 0;
+            const bubble = document.getElementById('success-bubble');
+            setInterval(() => {
+                idx = (idx + 1) % lines.length;
+                bubble.style.opacity = 0;
+                setTimeout(() => {
+                    bubble.innerText = lines[idx];
+                    bubble.style.opacity = 1;
+                }, 200);
+            }, 2500);
+        }
+
+        function startFlowerRain() {
+            const emojis = ['🌸', '🌼', '💛', '✨', '🌷', '🥰', '🤍'];
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.classList.add('flower-rain');
+                    flower.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    flower.style.left = Math.random() * 100 + 'vw';
+                    flower.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(flower);
+                    setTimeout(() => flower.remove(), 4200);
+                }, i * 65);
+            }
+        }
+    </script>
+
+</body>
+</html>
